@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# AI search crawlers - explicitly allowed.
+# These fetch pages at query time and cite EdPicker in answers.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# AI training crawlers - also allowed. Blog content is public
+# marketing material; exclusion would only reduce reach.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://edpicker.com/sitemap.xml

@@ -1,27 +1,64 @@
-# Edpicker
+# EdPicker static website
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 7.3.4.
+This repository is the source of truth for the EdPicker static website, replacing
+the former Angular project. The website was imported from the supplied
+`edpicker-static-website.zip`.
 
-## Development server
+Repository: `krishnanprasad/edpicker`
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Branch: `Edpicker-Office-System`
 
-## Code scaffolding
+Existing website: https://www.edpicker.com/
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Canonical URLs in the supplied pages: https://edpicker.com/
 
-## Build
+## Development
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Edit the HTML pages, `styles.css`, `script.js`, and assets directly. No Node, npm,
+dependency installation, compilation, or application backend is required.
 
-## Running unit tests
+Run a local static server from the repository root:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```sh
+python3 -m http.server 4200 --bind 127.0.0.1 --directory .
+```
 
-## Running end-to-end tests
+In the cloud checkout, the repository root is `/workspace/edpicker`.
+Each cloud task is already isolated; use the existing checkout rather than
+creating a Git worktree unless explicitly requested.
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+## Files and services
 
-## Further help
+- Root HTML files: homepage, services, products, contact, privacy, and city pages.
+- `blog/`: 13 articles.
+- `assets/` and `clients/`: website images.
+- `styles.css` and `script.js`: shared presentation and browser behavior.
+- `sitemap.xml` and `robots.txt`: search discovery configuration.
+- `google-sheets-form-setup.md`: documentation for the existing enquiry service.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+The enquiry form calls Google Apps Script. Google Fonts, Google Tag Manager, and
+Microsoft Clarity are third-party browser services. Local machine configuration
+under `.claude/` is excluded from version control.
+
+## Validation and known issues
+
+The imported website was inspected across all 27 HTML pages on desktop and mobile.
+All 603 internal file/anchor references resolve; all 27 sitemap targets exist;
+all 45 JSON-LD blocks parse; all local images load. Menu navigation, FAQ disclosure,
+required form fields, and network-error handling were exercised. External fonts
+and analytics were isolated during the local browser checks.
+
+The import preserves the supplied website files, including these known issues:
+
+- The enquiry form reports receipt and clears fields without confirming the
+  Google Sheets write. A simulated HTTP 500 reproduced this behavior.
+- Three blog articles have garbled punctuation and hide header navigation on
+  mobile without a replacement menu: `future-ready-school-checklist.html`,
+  `smart-classroom-vs-ai-ready-school.html`, and
+  `cbse-school-safety-wellbeing-checklist-2026.html`.
+- `privacy-policy.html` uses a different phone/WhatsApp number from other pages.
+- `index.html` contains duplicate Twitter preview metadata.
+
+Updating this Git branch does not establish that the hosting provider deployed it.
+Live-site parity, hostname redirects, and real enquiry delivery remain separate
+checks. Changes should be committed and pushed to this branch going forward.
