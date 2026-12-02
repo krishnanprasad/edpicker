@@ -40,6 +40,20 @@ The enquiry form calls Google Apps Script. Google Fonts, Google Tag Manager, and
 Microsoft Clarity are third-party browser services. Local machine configuration
 under `.claude/` is excluded from version control.
 
+## Focus and redirects (December 2026)
+
+The site now presents one product: the free school website check (run at
+https://schoollens.edpicker.com), the Rs 4,999 Admission Readiness Audit, and
+website builds. The workshop, consulting, AI solutions, automation and products
+pages were removed.
+
+The site is hosted on Hostinger. `.htaccess` (Apache-compatible) sends each
+removed page to its closest page with a 301 (`products.html` to `audit.html`,
+the rest to the home page), and sends `http://` and `www.` requests to
+`https://edpicker.com` in one hop. If `public_html` on Hostinger already has a
+`.htaccess`, merge these rules into it instead of replacing it. Keep
+`sitemap.xml` in step whenever pages are added or removed.
+
 ## Validation and known issues
 
 The imported website was inspected across all 27 HTML pages on desktop and mobile.
@@ -57,7 +71,6 @@ The import preserves the supplied website files, including these known issues:
   `smart-classroom-vs-ai-ready-school.html`, and
   `cbse-school-safety-wellbeing-checklist-2026.html`.
 - `privacy-policy.html` uses a different phone/WhatsApp number from other pages.
-- `index.html` contains duplicate Twitter preview metadata.
 
 Updating this Git branch does not establish that the hosting provider deployed it.
 Live-site parity, hostname redirects, and real enquiry delivery remain separate
