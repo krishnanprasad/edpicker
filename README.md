@@ -40,6 +40,43 @@ The enquiry form calls Google Apps Script. Google Fonts, Google Tag Manager, and
 Microsoft Clarity are third-party browser services. Local machine configuration
 under `.claude/` is excluded from version control.
 
+## Focus and redirects (December 2026)
+
+The site now presents one product: the free school website check (run at
+https://schoollens.edpicker.com), the Rs 4,999 Admission Readiness Audit, and
+website builds. The workshop, consulting, AI solutions, automation and products
+pages were removed.
+
+The site is on Hostinger web hosting (LiteSpeed, managed in hPanel), which
+reads `.htaccess`. Its rules send each removed page to its closest page with a
+301 (`products.html` to `audit.html`, the rest to the home page), send `http://`
+and `www.` requests to `https://edpicker.com` in one hop, and hide `.md` notes.
+The small redirect pages with the old names are a fallback. Keep `sitemap.xml`
+in step whenever pages are added or removed.
+
+## Deploying
+
+`.github/workflows/deploy.yml` ("Deploy to Hostinger") publishes the site over
+FTP to `domains/edpicker.com/public_html` on Hostinger:
+
+- **Pull requests** into `Edpicker-Office-System` get a dry run: the log lists
+  what would be uploaded, and nothing on the server changes.
+- **Merging** (a push to `Edpicker-Office-System`) deploys for real, then checks
+  the live home page, the redirects and that notes stay hidden.
+- Only changed files are uploaded. The upload tool deletes only files it
+  uploaded itself, so files placed on the server by hand stay until removed by
+  hand. Make every change through git from now on.
+- Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (hPanel > Files > FTP
+  Accounts). This repository is public, so the workflow never uploads
+  artifacts and never prints the secrets.
+
+In December 2026 the repo was brought up to date with the live folder, which
+had newer posts uploaded directly (including the nested `blog/blog/` folder,
+kept as-is for now). Stray server-only files (`blog/blogs.html`,
+`blog/privacy-policy.html`, `blog/sitemap.xml`, `old_edpicker.html.zip`,
+`schoollens/default.php`, `.claude/`) are not in the repo; `.htaccess` hides
+the hidden files, notes and backups.
+
 ## Validation and known issues
 
 The imported website was inspected across all 27 HTML pages on desktop and mobile.
@@ -57,8 +94,5 @@ The import preserves the supplied website files, including these known issues:
   `smart-classroom-vs-ai-ready-school.html`, and
   `cbse-school-safety-wellbeing-checklist-2026.html`.
 - `privacy-policy.html` uses a different phone/WhatsApp number from other pages.
-- `index.html` contains duplicate Twitter preview metadata.
 
-Updating this Git branch does not establish that the hosting provider deployed it.
-Live-site parity, hostname redirects, and real enquiry delivery remain separate
-checks. Changes should be committed and pushed to this branch going forward.
+Real enquiry delivery remains a separate check.

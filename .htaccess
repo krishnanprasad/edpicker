@@ -1,0 +1,23 @@
+# edpicker.com rules. The site is on Hostinger web hosting (LiteSpeed), which
+# reads this file.
+
+RewriteEngine On
+
+# Pages removed in December 2026, when EdPicker refocused on the school
+# website check. Each old address goes straight to its closest page, in one
+# hop, so links shared on WhatsApp or other sites keep working. (The small
+# redirect pages with the same names are a fallback.)
+RewriteRule ^products\.html$ https://edpicker.com/audit.html [R=301,L]
+RewriteRule ^(workshop|consulting|ai-solutions|automation)\.html$ https://edpicker.com/ [R=301,L]
+
+# One address for the whole site: https://edpicker.com (no www), which is
+# also what every page declares as canonical.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://edpicker.com%{REQUEST_URI} [R=301,L]
+
+# Not part of the site: hidden files and folders (.claude settings, the deploy
+# tool's state file), notes and backups. /.well-known/ stays reachable because
+# Hostinger uses it to renew the SSL certificate.
+RedirectMatch 404 ^/\.(?!well-known/)
+RedirectMatch 404 (?i)\.(md|zip)$
