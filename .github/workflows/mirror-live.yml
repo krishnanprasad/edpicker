@@ -42,20 +42,33 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          # Credentials go in ~/.netrc so special characters in the password are safe.
-          printf 'machine %s login %s password %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > ~/.netrc
-          chmod 600 ~/.netrc
-          # TLS is used when the server offers it; Hostinger's FTP certificate
-          # usually names the server, not edpicker.com, so it is not verified.
-          LFTP="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 3; set net:timeout 30"
+          # Clean up values pasted from hPanel: a leading ftp://, a trailing
+          # slash, spaces or line breaks. Nothing below prints the values; this
+          # repo is public, so its Actions logs are too.
+          SERVER=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[A-Za-z]+://##; s#/.*$##')
+          USERNAME=$(printf '%s' "$FTP_USERNAME" | tr -d '[:space:]')
+          PASSWORD=$(printf '%s' "$FTP_PASSWORD" | tr -d '\r\n' | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')
+          [ "$SERVER" = "$FTP_SERVER" ] && echo "Server: used as entered" || echo "Server: cleaned up (scheme, slash or spaces removed)"
+          [ "$USERNAME" = "$FTP_USERNAME" ] && echo "Username: used as entered" || echo "Username: spaces or line breaks removed"
+          [ "$PASSWORD" = "$FTP_PASSWORD" ] && echo "Password: used as entered" || echo "Password: leading/trailing spaces or line breaks removed"
+          case "$USERNAME" in *.*) echo "Username includes a domain part" ;; *) echo "Username has no domain part" ;; esac
+          echo "Password length: ${#PASSWORD} characters"
+          export LFTP_PASSWORD="$PASSWORD"
+          # One attempt per command: repeated failed logins can get the
+          # address blocked. TLS is used when the server offers it; Hostinger's
+          # FTP certificate names the server, not edpicker.com, so it is not verified.
+          LFTP="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 1; set net:timeout 30; set ftp:retry-530 ''"
+          ftp() { lftp -u "$USERNAME" --env-password -e "$LFTP; $1; bye" "ftp://$SERVER"; }
           echo "== FTP account root:"
-          lftp -e "$LFTP; cls -la; bye" "ftp://$FTP_SERVER"
+          if ! ftp "cls -la"; then
+            echo "::error::FTP login failed. In hPanel > Files > FTP Accounts, check the exact FTP username (Hostinger often shows it as u123456789.yourdomain.com) and reset the password, then update the FTP_USERNAME and FTP_PASSWORD secrets."
+            exit 1
+          fi
           # The account root is either the site folder itself or contains public_html.
-          if lftp -e "$LFTP; cls -1 public_html/index.html; bye" "ftp://$FTP_SERVER" >/dev/null 2>&1; then SRC=public_html; else SRC=.; fi
+          if ftp "cls -1 public_html/index.html" >/dev/null 2>&1; then SRC=public_html; else SRC=.; fi
           echo "Site folder on the server: $SRC"
-          echo "$SRC" > site-folder.txt
-          lftp -e "$LFTP; mirror --no-perms --parallel=4 $SRC live-site; bye" "ftp://$FTP_SERVER"
-          mv site-folder.txt live-site/.site-folder-on-server.txt
+          ftp "mirror --no-perms --parallel=4 $SRC live-site"
+          echo "$SRC" > live-site/.site-folder-on-server.txt
           echo "== Downloaded $(find live-site -type f | wc -l) files"
           find live-site -type f | sed 's#^live-site/##' | LC_ALL=C sort
 
