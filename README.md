@@ -47,12 +47,30 @@ https://schoollens.edpicker.com), the Rs 4,999 Admission Readiness Audit, and
 website builds. The workshop, consulting, AI solutions, automation and products
 pages were removed.
 
-The site is hosted on Hostinger. `.htaccess` (Apache-compatible) sends each
-removed page to its closest page with a 301 (`products.html` to `audit.html`,
-the rest to the home page), and sends `http://` and `www.` requests to
-`https://edpicker.com` in one hop. If `public_html` on Hostinger already has a
-`.htaccess`, merge these rules into it instead of replacing it. Keep
-`sitemap.xml` in step whenever pages are added or removed.
+The site runs on the Hostinger VPS, where the `edpicker-caddy` container
+serves it. The five removed pages are now tiny redirect pages (an instant
+refresh plus a canonical tag): `products.html` points to `audit.html`, the rest
+to the home page. Google treats an instant refresh as a permanent redirect, so
+no server configuration is needed. Keep `sitemap.xml` in step whenever pages are
+added or removed.
+
+## Deploying
+
+Every push to `Edpicker-Office-System` deploys automatically
+(`.github/workflows/deploy.yml`): GitHub Actions uploads changed files over SSH
+to the edpicker.com site folder on the VPS, then checks that the live home page
+matches the commit. Progress and logs are in the repo's **Actions** tab.
+
+- **Files on the server that are not in this repo get deleted.** Add, change or
+  remove site files only through git, never by uploading to the server directly.
+- To preview a deploy without changing anything: **Actions > Deploy to VPS >
+  Run workflow**, tick *dry run*.
+- The SSH key is the `DEPLOY_SSH_KEY` repository secret. On the server it belongs
+  to the `edpicker-deploy` user and is restricted with `rrsync` to the site
+  folder only (no shell, no other folders). To revoke it, empty
+  `/home/edpicker-deploy/.ssh/authorized_keys` on the VPS.
+- `README.md`, `google-sheets-form-setup.md`, `assets/task.md`, `.gitignore` and
+  `.github/` are never uploaded.
 
 ## Validation and known issues
 
@@ -72,6 +90,5 @@ The import preserves the supplied website files, including these known issues:
   `cbse-school-safety-wellbeing-checklist-2026.html`.
 - `privacy-policy.html` uses a different phone/WhatsApp number from other pages.
 
-Updating this Git branch does not establish that the hosting provider deployed it.
-Live-site parity, hostname redirects, and real enquiry delivery remain separate
-checks. Changes should be committed and pushed to this branch going forward.
+Real enquiry delivery remains a separate check. Changes should be committed and
+pushed to this branch going forward; the deploy workflow publishes them.
