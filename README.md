@@ -54,18 +54,28 @@ and `www.` requests to `https://edpicker.com` in one hop, and hide `.md` notes.
 The small redirect pages with the old names are a fallback. Keep `sitemap.xml`
 in step whenever pages are added or removed.
 
-## Live site and deploys
+## Deploying
 
-The live folder on Hostinger has drifted from this repo: it holds newer posts
-and files that were uploaded directly. Before anything is deployed from git,
-the repo must be brought up to date with the live folder, or a deploy would
-overwrite newer pages.
+`.github/workflows/deploy.yml` ("Deploy to Hostinger") publishes the site over
+FTP to `domains/edpicker.com/public_html` on Hostinger:
 
-`.github/workflows/mirror-live.yml` ("Download live site") copies the live
-folder over FTP into a workflow artifact, read-only. It runs on pull requests
-into `Edpicker-Office-System` and can be started by hand from the Actions tab.
-It needs the repository secrets `FTP_SERVER`, `FTP_USERNAME` and
-`FTP_PASSWORD` (hPanel > Files > FTP Accounts).
+- **Pull requests** into `Edpicker-Office-System` get a dry run: the log lists
+  what would be uploaded, and nothing on the server changes.
+- **Merging** (a push to `Edpicker-Office-System`) deploys for real, then checks
+  the live home page, the redirects and that notes stay hidden.
+- Only changed files are uploaded. The upload tool deletes only files it
+  uploaded itself, so files placed on the server by hand stay until removed by
+  hand. Make every change through git from now on.
+- Secrets: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` (hPanel > Files > FTP
+  Accounts). This repository is public, so the workflow never uploads
+  artifacts and never prints the secrets.
+
+In December 2026 the repo was brought up to date with the live folder, which
+had newer posts uploaded directly (including the nested `blog/blog/` folder,
+kept as-is for now). Stray server-only files (`blog/blogs.html`,
+`blog/privacy-policy.html`, `blog/sitemap.xml`, `old_edpicker.html.zip`,
+`schoollens/default.php`, `.claude/`) are not in the repo; `.htaccess` hides
+the hidden files, notes and backups.
 
 ## Validation and known issues
 

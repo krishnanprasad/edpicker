@@ -1,0 +1,110 @@
+# Deploys edpicker.com to Hostinger web hosting over FTP.
+#
+# - Pull requests into Edpicker-Office-System: dry run only. The log lists what
+#   a deploy would upload; nothing on the server changes.
+# - Push to Edpicker-Office-System (a merged pull request): real deploy, then
+#   checks on the live site.
+# - Actions > Deploy to Hostinger > Run workflow: either, by the dry_run box.
+#
+# Only files that changed since the last deploy are uploaded. The upload tool
+# keeps its own list of what it uploaded (.ftp-deploy-sync-state.json on the
+# server, hidden by .htaccess) and only ever deletes files from that list, so
+# files placed on the server by hand are left alone.
+#
+# Secrets (Settings > Secrets and variables > Actions): FTP_SERVER,
+# FTP_USERNAME, FTP_PASSWORD from hPanel > Files > FTP Accounts. Nothing here
+# uploads artifacts: this repository is public, and so are its run logs.
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [Edpicker-Office-System]
+  pull_request:
+    branches: [Edpicker-Office-System]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list what would change; upload nothing"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://edpicker.com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide dry run or real deploy
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.dry_run }}" = "false" ]; then
+            echo "dry=false" >> "$GITHUB_OUTPUT"; echo "REAL DEPLOY"
+          else
+            echo "dry=true" >> "$GITHUB_OUTPUT"; echo "DRY RUN: nothing on the server will change"
+          fi
+
+      - name: Sanity-check the checkout
+        run: |
+          test -f index.html || { echo "::error::index.html missing from checkout; refusing to deploy"; exit 1; }
+          for v in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v is missing. Add it under Settings > Secrets and variables > Actions."; exit 1; }
+          done
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+
+      - name: Upload changed files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          # Hostinger's FTP certificate names the server, not edpicker.com.
+          security: loose
+          # The FTP account opens in the Hostinger home folder.
+          server-dir: domains/edpicker.com/public_html/
+          dry-run: ${{ steps.mode.outputs.dry == 'true' }}
+          log-level: standard
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            google-sheets-form-setup.md
+            assets/task.md
+
+      - name: Check the live site
+        if: steps.mode.outputs.dry == 'false'
+        run: |
+          fail=0
+          expected=$(grep -o '<title>[^<]*</title>' index.html | head -1)
+          live=$(curl -fsS "$SITE_URL/" | grep -o '<title>[^<]*</title>' | head -1)
+          echo "Home page title deployed: $expected"
+          echo "Home page title live:     $live"
+          [ "$expected" = "$live" ] || { echo "::error::The live home page does not match this commit."; fail=1; }
+          check() {  # check <url> <expected status> [expected redirect]
+            out=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$1")
+            echo "$1 -> $out"
+            case "$out" in "$2 $3"*) ;; *) echo "::error::$1 should give $2 $3"; fail=1;; esac
+          }
+          check "$SITE_URL/workshop.html" 301 "$SITE_URL/"
+          check "$SITE_URL/products.html" 301 "$SITE_URL/audit.html"
+          check "https://www.edpicker.com/audit.html" 301 "$SITE_URL/audit.html"
+          check "$SITE_URL/README.md" 404
+          check "$SITE_URL/.claude/settings.local.json" 404
+          check "$SITE_URL/blog/ai-for-teachers-matters-more-than-ai-for-students.html" 200
+          exit $fail
