@@ -1,0 +1,67 @@
+# Downloads the live edpicker.com folder from Hostinger over FTP and stores it
+# as a workflow artifact ("live-site"), so the repo can be compared with, and
+# brought up to date with, what is actually published. It reads only; it never
+# uploads or deletes anything on the server.
+#
+# Needs three repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    e.g. ftp.edpicker.com, from hPanel > Files > FTP Accounts
+#   FTP_USERNAME  the FTP account's username
+#   FTP_PASSWORD  the FTP account's password
+
+name: Download live site
+
+on:
+  pull_request:
+    branches: [Edpicker-Office-System]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the FTP secrets exist
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for v in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v is missing. Add it under Settings > Secrets and variables > Actions."; exit 1; }
+          done
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Download the live folder
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          # Credentials go in ~/.netrc so special characters in the password are safe.
+          printf 'machine %s login %s password %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > ~/.netrc
+          chmod 600 ~/.netrc
+          # TLS is used when the server offers it; Hostinger's FTP certificate
+          # usually names the server, not edpicker.com, so it is not verified.
+          LFTP="set ftp:ssl-allow yes; set ssl:verify-certificate no; set net:max-retries 3; set net:timeout 30"
+          echo "== FTP account root:"
+          lftp -e "$LFTP; cls -la; bye" "ftp://$FTP_SERVER"
+          # The account root is either the site folder itself or contains public_html.
+          if lftp -e "$LFTP; cls -1 public_html/index.html; bye" "ftp://$FTP_SERVER" >/dev/null 2>&1; then SRC=public_html; else SRC=.; fi
+          echo "Site folder on the server: $SRC"
+          echo "$SRC" > site-folder.txt
+          lftp -e "$LFTP; mirror --no-perms --parallel=4 $SRC live-site; bye" "ftp://$FTP_SERVER"
+          mv site-folder.txt live-site/.site-folder-on-server.txt
+          echo "== Downloaded $(find live-site -type f | wc -l) files"
+          find live-site -type f | sed 's#^live-site/##' | LC_ALL=C sort
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-site
+          path: live-site/
+          include-hidden-files: true
+          retention-days: 7

@@ -47,30 +47,25 @@ https://schoollens.edpicker.com), the Rs 4,999 Admission Readiness Audit, and
 website builds. The workshop, consulting, AI solutions, automation and products
 pages were removed.
 
-The site runs on the Hostinger VPS, where the `edpicker-caddy` container
-serves it. The five removed pages are now tiny redirect pages (an instant
-refresh plus a canonical tag): `products.html` points to `audit.html`, the rest
-to the home page. Google treats an instant refresh as a permanent redirect, so
-no server configuration is needed. Keep `sitemap.xml` in step whenever pages are
-added or removed.
+The site is on Hostinger web hosting (LiteSpeed, managed in hPanel), which
+reads `.htaccess`. Its rules send each removed page to its closest page with a
+301 (`products.html` to `audit.html`, the rest to the home page), send `http://`
+and `www.` requests to `https://edpicker.com` in one hop, and hide `.md` notes.
+The small redirect pages with the old names are a fallback. Keep `sitemap.xml`
+in step whenever pages are added or removed.
 
-## Deploying
+## Live site and deploys
 
-Every push to `Edpicker-Office-System` deploys automatically
-(`.github/workflows/deploy.yml`): GitHub Actions uploads changed files over SSH
-to the edpicker.com site folder on the VPS, then checks that the live home page
-matches the commit. Progress and logs are in the repo's **Actions** tab.
+The live folder on Hostinger has drifted from this repo: it holds newer posts
+and files that were uploaded directly. Before anything is deployed from git,
+the repo must be brought up to date with the live folder, or a deploy would
+overwrite newer pages.
 
-- **Files on the server that are not in this repo get deleted.** Add, change or
-  remove site files only through git, never by uploading to the server directly.
-- To preview a deploy without changing anything: **Actions > Deploy to VPS >
-  Run workflow**, tick *dry run*.
-- The SSH key is the `DEPLOY_SSH_KEY` repository secret. On the server it belongs
-  to the `edpicker-deploy` user and is restricted with `rrsync` to the site
-  folder only (no shell, no other folders). To revoke it, empty
-  `/home/edpicker-deploy/.ssh/authorized_keys` on the VPS.
-- `README.md`, `google-sheets-form-setup.md`, `assets/task.md`, `.gitignore` and
-  `.github/` are never uploaded.
+`.github/workflows/mirror-live.yml` ("Download live site") copies the live
+folder over FTP into a workflow artifact, read-only. It runs on pull requests
+into `Edpicker-Office-System` and can be started by hand from the Actions tab.
+It needs the repository secrets `FTP_SERVER`, `FTP_USERNAME` and
+`FTP_PASSWORD` (hPanel > Files > FTP Accounts).
 
 ## Validation and known issues
 
@@ -90,5 +85,4 @@ The import preserves the supplied website files, including these known issues:
   `cbse-school-safety-wellbeing-checklist-2026.html`.
 - `privacy-policy.html` uses a different phone/WhatsApp number from other pages.
 
-Real enquiry delivery remains a separate check. Changes should be committed and
-pushed to this branch going forward; the deploy workflow publishes them.
+Real enquiry delivery remains a separate check.
