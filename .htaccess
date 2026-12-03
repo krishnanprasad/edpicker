@@ -10,6 +10,12 @@ RewriteEngine On
 RewriteRule ^products\.html$ https://edpicker.com/audit.html [R=301,L]
 RewriteRule ^(workshop|consulting|ai-solutions|automation)\.html$ https://edpicker.com/ [R=301,L]
 
+# The home page lives at https://edpicker.com/ only; send the duplicate
+# /index.html address there (THE_REQUEST avoids a loop with the server's own
+# internal index.html lookup).
+RewriteCond %{THE_REQUEST} ^[A-Z]+\s/index\.html[\s?]
+RewriteRule ^index\.html$ https://edpicker.com/ [R=301,L]
+
 # One address for the whole site: https://edpicker.com (no www), which is
 # also what every page declares as canonical.
 RewriteCond %{HTTPS} off [OR]
