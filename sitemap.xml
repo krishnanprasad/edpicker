@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://edpicker.com/blogs.html</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -123,6 +123,11 @@
   <url>
     <loc>https://edpicker.com/blog/tamil-nadu-school-fee-display-rule-ta.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://edpicker.com/blog/7-questions-before-paying-school-admission-fee.html</loc>
+    <lastmod>2026-12-12</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
