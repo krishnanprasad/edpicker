@@ -7,6 +7,8 @@ Images, both in `blog/assets/`:
 - `school-fee-structure-website-og.jpg` (1200 x 630): the picture WhatsApp, LinkedIn, Facebook and X show when the link is shared. Also the cover image for LinkedIn and Medium.
 - `school-fee-structure-website-square.jpg` (1080 x 1080): for Instagram, Facebook and WhatsApp Status.
 
+The number used everywhere below: 882 of the 2,275 school websites EdPicker has checked do not show their fees (39%), as on 17 December 2026. It is from EdPicker's own reports, so always say "of the school websites we checked", never "of all schools in India".
+
 Order to post in:
 
 1. edpicker.com (done when the page is live).
@@ -17,17 +19,19 @@ Order to post in:
 
 ## 1. LinkedIn post (shares the link)
 
-Sunday evening. A couple at the dining table with a notebook and a calculator.
+🚨 We checked 2,275 school websites. 882 of them do not show their fees. That is 39%.
+
+Now picture Sunday evening. A couple at the dining table with a notebook and a calculator.
 
 Rent. Home loan. Groceries. Petrol. Amma's medicines.
 
-Then one line with nothing written next to it: school fee.
+Then one line with nothing written next to it: school fee. 📓
 
 They have three schools in mind. Two websites give them a number. The third says "contact the office".
 
 Guess which two are still on the list on Monday morning.
 
-What that parent is thinking, in order:
+💭 What that parent is thinking, in order:
 
 1. "Can we manage this till Class 12?"
 2. "What is the real total?"
@@ -35,13 +39,14 @@ What that parent is thinking, in order:
 4. "Fine. I'll ask someone else."
 5. "If they are straight about money, they will be straight about my child."
 
-The parents a school loses this way never call. They never appear in the enquiry register. So the loss looks like zero.
+⚠️ If your school is one of the 882, you are not compared with the other 881. You are compared with the 1,393 that show their fees.
 
-What each thought means for a principal, and what parents want to see on the fee page (6 min read):
+And the parents you lose this way never call. They never appear in your enquiry register.
+
+What each thought means for a principal (6 min read):
 https://edpicker.com/blog/school-fee-structure-on-website.html?utm_source=linkedin&utm_medium=social&utm_campaign=fees-parents
 
-Principals and correspondents: can a parent find your fee in two taps?
-Parents: did this sound like your dining table?
+🔍 Is your school one of the 882? Free check, no login: https://schoollens.edpicker.com
 
 #SchoolAdmissions #SchoolFees #SchoolLeadership #Parents #EducationIndia
 
@@ -49,15 +54,19 @@ Parents: did this sound like your dining table?
 
 ## 2. WhatsApp message (principals' and correspondents' groups)
 
-Sir/Madam, a short read for admission season. It walks through what a parent is actually thinking when a school website does not show the fee, and what that does to admissions. Five thoughts, with one simple action for each:
+🚨 Sir/Madam, we checked 2,275 school websites. 882 of them (39%) do not show their fees.
+
+This short read shows what a parent is thinking when they cannot find the fee, and what it does to admissions. Five thoughts, one simple action for each:
 
 https://edpicker.com/blog/school-fee-structure-on-website.html?utm_source=whatsapp&utm_medium=social&utm_campaign=fees-parents
+
+🔍 To see if your school is one of the 882 (free, no login): https://schoollens.edpicker.com
 
 ---
 
 ## 3. WhatsApp message (parents' groups)
 
-Choosing a school this year? You are not being difficult when you ask about fees. This short read explains why the fee should be on the school's website, and what to look for on the fee page. Worth sending to your school's office too:
+👪 Choosing a school this year? You are not being difficult when you ask about fees. Of 2,275 school websites checked, 882 do not show them. This short read explains what to look for on a fee page. Worth sending to your school's office too:
 
 https://edpicker.com/blog/school-fee-structure-on-website.html?utm_source=whatsapp&utm_medium=social&utm_campaign=fees-parents
 
@@ -65,11 +74,11 @@ https://edpicker.com/blog/school-fee-structure-on-website.html?utm_source=whatsa
 
 ## 4. Instagram / Facebook caption (use the square image)
 
-No bank asks you to sign a home loan before showing the EMI.
+🚨 39% of the school websites we checked do not show their fees. 882 out of 2,275.
 
-A school admission is twelve years of payments. Parents want the number before they call.
+No bank asks you to sign a home loan before showing the EMI. A school admission is twelve years of payments. Parents want the number before they call.
 
-What a parent is thinking when a school website hides the fee:
+💭 What a parent thinks when the fee is missing:
 
 1. "Can we manage this till Class 12?"
 2. "What is the real total?"
@@ -77,7 +86,7 @@ What a parent is thinking when a school website hides the fee:
 4. "Fine. I'll ask someone else."
 5. "Straight about money, straight about my child."
 
-Full read on edpicker.com (link in bio). Tag a parent or a principal who should see this.
+🔍 Is your school one of the 882? Free check at schoollens.edpicker.com (link in bio).
 
 #SchoolAdmissions #SchoolFees #Parents #SchoolLeadership #Admissions2027 #IndianParents #EducationIndia #Principals
 
@@ -85,18 +94,16 @@ Full read on edpicker.com (link in bio). Tag a parent or a principal who should 
 
 ## 5. X (Twitter) post
 
-No bank asks you to sign before showing the EMI.
+🚨 We checked 2,275 school websites. 882 do not show their fees (39%).
 
-A school admission is twelve years of payments. Parents want the number before they call.
-
-Five things a parent thinks when your website hides the fee:
+Five things a parent thinks when yours is one of them:
 https://edpicker.com/blog/school-fee-structure-on-website.html?utm_source=x&utm_medium=social&utm_campaign=fees-parents
 
 #SchoolAdmissions #SchoolFees
 
 ---
 
-## 6. Reddit (written for parents; plain text, no hashtags)
+## 6. Reddit (written for parents; plain text, no hashtags, no emojis)
 
 Reddit removes posts that read like adverts, so this version gives the useful part in the post itself and puts the link last. Post it where parents discuss schools, and reply to comments.
 
@@ -105,6 +112,8 @@ Reddit removes posts that read like adverts, so this version gives the useful pa
 **Text:**
 
 A school admission is closer to a home loan than a purchase: a payment every month for twelve years or more. No bank asks you to sign before showing the EMI, so it is fair to expect the same from a school.
+
+For scale: I work on a tool that checks school websites. Of 2,275 Indian school websites it has checked so far, 882 (39%) did not show their fees.
 
 What to look for on the school's own website:
 
@@ -135,7 +144,7 @@ After importing:
 
 ---
 
-## 8. LinkedIn article (full text, about 1173 words)
+## 8. LinkedIn article (full text, about 1230 words)
 
 LinkedIn: Write article. Paste the title, upload the cover image, then copy the text below from a rendered view so the headings, bold text and links carry over.
 
@@ -153,19 +162,27 @@ Two of the three websites give them one. The third says "contact the office". Yo
 
 A school admission is not like buying something. It is closer to a home loan: a payment every month, for twelve years or more, that a family cannot easily walk away from. No bank asks you to sign before it shows you the EMI. Parents wonder why a school would.
 
+## 🚨 39% of the school websites we checked do not show their fees
+
+EdPicker has checked 2,275 school websites so far. On **882** of them, a parent could not find the fees. The other **1,393** showed them.
+
+⚠️ If your school is one of the 882, remember who you are being compared with. Not the other 881. The 1,393. Those are the schools that couple writes into the notebook.
+
+EdPicker SchoolLens reports, as on 17 December 2026.
+
 ## 1. "Can we manage this till Class 12?"
 
 Parents do not think in one year. They think in a child's whole school life, and often in two children. So they look at your fee for LKG, then scroll down to Class 6 and Class 11 to see where it is heading.
 
-**What a principal can do:** show the fee for every class you run, not only the entry class. A parent who can see the road ahead says yes more easily.
+**✅ What a principal can do:** show the fee for every class you run, not only the entry class. A parent who can see the road ahead says yes more easily.
 
 ## 2. "What is the real total?"
 
 Every parent has a story, their own or a cousin's. The tuition fee sounded fine. Then came the annual charge, the activity fee, the smart class fee, the bus and the books.
 
-It is the wedding caterer who quotes a price per plate and mentions the extras after the hall is booked. Parents have learnt to expect it. So when your page shows one small number, they do not believe it.
+It is the wedding caterer who quotes a price per plate and mentions the extras after the hall is booked. So when your page shows one small number, they do not believe it.
 
-**What a principal can do:** list every charge, and mark which are paid once and which come every year. A full list that adds up to a bigger number is trusted more than a small number with gaps.
+**✅ What a principal can do:** list every charge, and mark which are paid once and which come every year. A full list that adds up to a bigger number is trusted more than a small number with gaps.
 
 ## 3. "Why won't they just tell me?"
 
@@ -173,7 +190,7 @@ When a website says "contact office for fee details", no parent thinks "how prof
 
 It is the auto driver who will not use the meter. You may still take the ride, but you get in expecting to be overcharged.
 
-**What a principal can do:** publish one fee for everyone, in writing. Then your counsellor's first meeting starts with trust and not with suspicion.
+**✅ What a principal can do:** publish one fee for everyone, in writing. Then your counsellor's first meeting starts with trust and not with suspicion.
 
 ## 4. "Fine. I'll ask someone else."
 
@@ -181,27 +198,27 @@ A parent who cannot find your fee does not stop looking. They ask the apartment 
 
 Someone always answers. The figure may be two years old, or belong to another branch. From that moment it is your fee, as far as that family knows.
 
-**What a principal can do:** search your school's name with the word "fees" today. If the first result is not your own page, somebody else is quoting your price.
+**✅ What a principal can do:** search your school's name with the word "fees" today. If the first result is not your own page, somebody else is quoting your price.
 
 ## 5. "If they are straight about money, they will be straight about my child."
 
 This is the one schools miss. Parents cannot sit in your classrooms before admission. So they judge what they can see.
 
-A clear fee page tells them this school answers questions before being asked. They assume the same school will tell them the truth when their child is struggling in maths. A good hospital gives you an estimate before the surgery. It is not really about the money. It shows what kind of place this is.
+A clear fee page tells them this school answers questions before being asked. They assume the same school will tell them the truth when their child is struggling in maths. A good hospital gives you an estimate before the surgery. It shows what kind of place this is.
 
-**What a principal can do:** treat the fee page as your first parent-teacher meeting. It is the first time you are honest with this family.
+**✅ What a principal can do:** treat the fee page as your first parent-teacher meeting.
 
-## What this does to your admissions
+## 📉 What this does to your admissions
 
-**The parents you lose are silent.** Nobody calls to say "we could not find your fee, so we chose another school". They never appear in your enquiry register. You cannot count them, so the loss looks like zero.
+**🔇 The parents you lose are silent.** Nobody calls to say "we could not find your fee, so we chose another school". They never appear in your enquiry register. You cannot count them, so the loss looks like zero. On 882 websites, it is not zero.
 
-**The parents who come are ready.** They have seen the number, talked about it at home and decided they can manage. Your office meets them to confirm a decision, not to begin one.
+**🤝 The parents who come are ready.** They have seen the number, talked about it at home and decided they can manage. Your office meets them to confirm a decision, not to begin one.
 
-**Your front desk gets its day back.** Fewer calls that begin and end with "what is the fee?".
+**📞 Your front desk gets its day back.** Fewer calls that begin and end with "what is the fee?".
 
 And parents have started saying all this in public. In early December 2026, with nursery admissions open in Delhi, an association of parents told the press that private schools had not put the fee structure for the next three years on their websites. PTI, The Indian Express and Times Now carried it.
 
-## In many places it is also the rule
+## 📜 In many places it is also the rule
 
 **CBSE schools, all India.** "Fee structure of the school" is a line in the Mandatory Public Disclosure that every affiliated school must keep on its website.
 
@@ -213,38 +230,35 @@ And parents have started saying all this in public. In early December 2026, with
 
 **Maharashtra.** The fee law asks for the approved fee on the notice board, and on the school website if there is one.
 
-## What parents want to see on the fee page
+## 📋 What parents want to see on the fee page
 
 - **The year.** "Fee Structure 2027-28", not a table with no date.
-
-- **Every class**, in a table typed as text. A sideways scan of a circular is hard to read on a phone, and Google cannot read it at all.
+- **Every class**, in a table typed as text. Google cannot read a sideways scan of a circular.
 
 - **Every charge.** Admission, tuition, annual, transport, books.
-
 - **Once or every year?** Mark each one.
 
 - **The refund rule**, in two plain lines.
-
 - **"Last updated"** with a date, on a page named "Fee Structure" in the main menu.
 
-## If you are a parent reading this
+## 👪 If you are a parent reading this
 
 You are not being difficult when you ask about money. You can say: "I could not find your fee structure on the website. Could you show me where it is?" A good school will be glad you asked.
 
 And if this sounded like your dining table, send it to your school's office.
 
-## See your website the way that couple sees it
+## 🔍 Is your school one of the 882?
 
-Paste your school website link into EdPicker's free check. It reads your pages and PDFs, looks for the fee structure, and shows what a parent can and cannot find. It also covers admission dates, transport, safety certificates and board disclosures. No login.
+Find out in a few minutes. Paste your school website link into EdPicker's free check. It reads your pages and PDFs, looks for the fee structure, and shows what a parent can and cannot find. No login.
 
 **[Check my school website, free](https://schoollens.edpicker.com)**
 
-## The notebook is open tonight
+## 📓 The notebook is open tonight
 
 Somewhere a couple is at the dining table with one blank line. Give them a number to write on it.
 
 **Know a principal or correspondent who should read this?** Send it before admissions close.
 
-*This article first appeared on [edpicker.com](https://edpicker.com/blog/school-fee-structure-on-website.html?utm_source=linkedin&utm_medium=article&utm_campaign=fees-parents), where the sources are listed. The parent's thoughts are our reading of how families decide, not survey figures. It is a plain-language guide, not legal advice.*
+*This article first appeared on [edpicker.com](https://edpicker.com/blog/school-fee-structure-on-website.html?utm_source=linkedin&utm_medium=article&utm_campaign=fees-parents), where the sources are listed. The 39% figure comes from the school websites EdPicker has checked, not from every school in India. The parent's thoughts are our reading of how families decide, not survey results. It is a plain-language guide, not legal advice.*
 
 #SchoolAdmissions #SchoolFees #SchoolLeadership #Parents #EducationIndia
