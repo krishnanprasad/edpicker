@@ -78,9 +78,12 @@
       .sources ul+p{margin-top:14px}
       @media (max-width:720px){.slip{padding:20px 18px 16px}.mpd,.mpd tbody,.mpd tr,.mpd th,.mpd td{display:block;width:100%}.mpd thead{display:none}.mpd tbody th{width:100%;border-bottom:0;background:var(--surface)}.mpd tr+tr{margin-top:10px}}
       .article-content ul li{margin-bottom:6px}
-      .qa{counter-reset:qn}
-      .qa tbody th{counter-increment:qn}
-      .qa tbody th::before{content:counter(qn) ". ";color:var(--accent);font-family:"Sora",sans-serif;font-weight:800}
+      .q{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line,#d9e2e8)}
+      .q h3{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin:0 0 6px;font-size:1.08rem;line-height:1.35}
+      .q h3 .qn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-family:"Sora",sans-serif;font-size:.82rem;font-weight:700}
+      .q p{margin:0 0 0 44px}
+      .q+p{margin-top:18px}
+      @media (max-width:720px){.q p{margin-left:0}}
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -104,7 +107,7 @@
   "articleSection": "Guide for schools",
   "keywords": "school FAQ page, FAQ for parents, questions parents ask before admission, school admission questions, school website FAQ, admission age LKG, school admissions 2027",
   "wordCount": 0,
-  "timeRequired": "PT6M",
+  "timeRequired": "PT8M",
   "image": [
     "https://edpicker.com/blog/assets/school-faq-parents-og.jpg",
     "https://edpicker.com/blog/assets/school-faq-parents-square.jpg"
@@ -362,7 +365,7 @@
               <p class="eyebrow">For parents and school leaders &middot; Admissions 2027</p>
               <h1>Parents Ask the Same 10 Questions. 67% of School Websites Have No FAQ.</h1>
               <p class="article-intro">Does your school's website answer the questions parents ask most? On 67% of the more than 2,000 school websites our AI checked in the last 30 days, it does not. There is no FAQ at all. Below are the 10 questions. Parents can use them as a checklist. Schools can use them as a ready-made FAQ.</p>
-              <p class="article-meta"><time datetime="2026-12-22">22 December 2026</time> &middot; By EdPicker &middot; 6 min read</p>
+              <p class="article-meta"><time datetime="2026-12-22">22 December 2026</time> &middot; By EdPicker &middot; 8 min read</p>
             </div>
             <aside class="slip reveal" aria-label="Questions parents ask first">
               <p class="slip-title">What parents ask first</p>
@@ -385,69 +388,113 @@
               <section class="lede">
                 <p>It is 10.40 at night. The children are asleep, and a mother finally has twenty minutes to look at schools.</p>
                 <p>She has one small question. Her son turns four in July. Can he join LKG in June?</p>
-                <p>The school office closed at four. The website has a photo gallery, a message from the principal and a vision statement. It does not have the answer. So she asks the apartment WhatsApp group. Three neighbours reply, with three different answers.</p>
-                <p>Next morning the school's phone rings with the same question the front office answered yesterday. And the day before.</p>
+                <p>The school office closed at four. The website has a photo gallery, a message from the principal and a vision statement. It does not have the answer.</p>
+                <p>So she asks the apartment WhatsApp group. Three neighbours reply, with three different answers. One says the cut-off is March. One says June. One says, "They adjust if you talk to them."</p>
+                <p>She puts the phone down. The twenty minutes are over, and she knows less than when she started.</p>
+              </section>
+
+              <section id="desk">
+                <h2>&#128222; Now the other side of the same story</h2>
+                <p>Next morning, at the school's front desk, the phone starts at nine. "What is the age for LKG?" "Is there a bus to our area?" "What time does school get over?"</p>
+                <p>The person at the desk answers each one politely. She answered the same questions yesterday. She will answer them again tomorrow. Meanwhile a father who has come in person, ready to fill the form, is waiting on the sofa.</p>
+                <p>Nobody in this story did anything wrong. The answer was simply not written down where a parent could find it.</p>
               </section>
 
               <section class="stat" id="number">
                 <p class="stat-num">67%</p>
                 <h2>&#128680; 67% of the school websites we checked have no FAQ for parents</h2>
-                <p>In the last 30 days our AI read more than 2,000 school websites, page by page. On <strong>67%</strong> of them it found no FAQ and no quick answers to the questions parents ask most. Only <strong>33%</strong> have one.</p>
+                <p>In the last 30 days our AI read more than 2,000 school websites, page by page, the way a parent would. On <strong>67%</strong> of them it found no FAQ and no quick answers to the questions parents ask most. Only <strong>33%</strong> have one.</p>
                 <p>&#9888;&#65039; That is two school websites in three leaving their most-asked questions to the WhatsApp group.</p>
                 <p class="stat-src">EdPicker SchoolLens reports, as on 22 December 2026.</p>
               </section>
 
               <section id="station">
                 <h2>&#128649; The railway station solved this long ago</h2>
-                <p>Nobody stands in the enquiry queue to ask which platform the train is on. The display board answers it, for everyone, at any hour.</p>
-                <p>Take the board away and the queue runs out of the door.</p>
+                <p>Think of any railway station. Nobody stands in the enquiry queue to ask which platform the train is on. The display board answers it, for everyone, at any hour.</p>
+                <p>Take the board away and the queue runs out of the door. The clerk at the counter is no slower than before. There is only one of him, and the same question is coming from everyone on the platform.</p>
                 <p>A FAQ is your school's display board. Without it, every parent has to join the queue: a phone call, in office hours, to someone who is already busy.</p>
               </section>
 
               <section id="cost">
                 <h2>&#128184; What the missing page costs</h2>
-                <p><strong>&#128106; If you are a parent.</strong> You get answers only between nine and four. The rest of the time you get guesses. One wrong guess about the age rule or the last date, and a good school drops off your list for no reason.</p>
-                <p><strong>&#127979; If you run a school.</strong> Your front office answers the same five questions all day. The parent who did not call never reaches your enquiry register, so you never see what you lost. And the answers going round about your school are not yours.</p>
+                <p><strong>&#128106; If you are a parent.</strong> You get answers only between nine and four, which is when you are at work yourself. The rest of the time you get guesses, and guesses are expensive. One wrong guess about the age rule or the last date, and a good school drops off your list for no reason. Or you keep a school on the list, take a day's leave to visit, and learn in the first two minutes that the bus does not come to your area.</p>
+                <p><strong>&#127979; If you run a school.</strong> Your front office answers the same five questions all day, and has less time for the parent who is ready to join. The parent who did not call never reaches your enquiry register, so you never see what you lost. You cannot count a call that was never made. And the answers going round the WhatsApp groups about your school are not yours. Some are two years old. Some belong to another branch.</p>
               </section>
 
               <section id="ten">
                 <h2>&#128203; The 10 questions every parent asks</h2>
-                <p>Parents: tick what you can find on the school's website. Schools: answer each one in two or three lines.</p>
-                <table class="mpd qa">
-                  <thead><tr><th scope="col">The question</th><th scope="col">A good answer gives</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">What is the age for LKG and for Class 1?</th><td>The cut-off date and the age in years, for each entry class.</td></tr>
-                    <tr><th scope="row">When do admissions open and close, and is there a test or interview?</th><td>This year's dates and the steps, in order.</td></tr>
-                    <tr><th scope="row">Which documents do I need?</th><td>The full list, in one place.</td></tr>
-                    <tr><th scope="row">What is the total fee, and can I pay in instalments?</th><td>Every charge for each class, with the due dates.</td></tr>
-                    <tr><th scope="row">Does the school bus come to my area?</th><td>The routes, the main stops and the bus fee.</td></tr>
-                    <tr><th scope="row">What are the school timings?</th><td>Timings for each class group, and whether Saturdays are working days.</td></tr>
-                    <tr><th scope="row">Which board is it, and which languages are taught?</th><td>The board, the medium, and the second and third languages.</td></tr>
-                    <tr><th scope="row">How many children are there in a class?</th><td>The class strength, and how many teachers each section has.</td></tr>
-                    <tr><th scope="row">How will my child be kept safe?</th><td>The pick-up rule, who is on the safety committee, and a number to call.</td></tr>
-                    <tr><th scope="row">Whom do I contact, and when?</th><td>A name, a phone number, office hours, and how soon you reply.</td></tr>
-                  </tbody>
-                </table>
+                <p>Here is the list. <strong>Parents:</strong> tick what you can find on the school's website. <strong>Schools:</strong> answer each one in two or three lines.</p>
+                <div class="q">
+                  <h3><span class="qn">1</span><span>What is the age for LKG and for Class 1?</span></h3>
+                  <p>Often this is the very first question from the parent of a small child, because a few weeks' difference in a birthday can mean a whole year. A weak answer says "as per government norms". A good answer gives the cut-off date and the age in years for each entry class. For example: "For LKG in June 2027, your child should have completed 4 years by 31 March 2027." That date is only an example. Schools and states differ, which is exactly why yours should be written down.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">2</span><span>When do admissions open and close, and is there a test or interview?</span></h3>
+                  <p>Parents plan leave, travel and money around these dates. A good answer gives this year's dates and the steps in order: enquiry, form, meeting, confirmation, fee payment. If seats are given as forms come in, say so. Parents would rather know.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">3</span><span>Which documents do I need?</span></h3>
+                  <p>Nothing spoils a first visit like being sent home for a missing photocopy. A good answer is the full list in one place: birth certificate, address proof, photographs, the previous school's records, and anything particular to your school. Say how many copies.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">4</span><span>What is the total fee, and can I pay in instalments?</span></h3>
+                  <p>Every parent wants to know this, even the ones who do not ask aloud. A good answer shows every charge for each class with the due dates, or links to the fee page that does. "Contact the office for fee details" makes parents assume the worst.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">5</span><span>Does the school bus come to my area?</span></h3>
+                  <p>For many families this one question decides everything. A good answer lists the routes and the main stops, with the bus fee. If you do not cover an area, saying so saves the parent a visit and saves your office a call.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">6</span><span>What are the school timings?</span></h3>
+                  <p>Working parents build their whole day around this. Give the timings for each class group and say whether Saturdays are working days. If there is day care or an after-school activity, mention it here.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">7</span><span>Which board is it, and which languages are taught?</span></h3>
+                  <p>Parents who may move to another city care about the board. Parents from another state care about the languages. A good answer names the board, the medium of teaching, and the second and third languages, with the class each one starts in.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">8</span><span>How many children are there in a class?</span></h3>
+                  <p>Parents ask this to judge how much attention their child will get. Give the class strength and the number of teachers for each section. An honest number builds more trust than the words "small class sizes".</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">9</span><span>How will my child be kept safe?</span></h3>
+                  <p>Few parents read a full policy. All of them want to know that someone has thought about it. A good answer gives the pick-up rule (who may collect the child, and how you check), the people on the safety committee, and a name and number to call.</p>
+                </div>
+                <div class="q">
+                  <h3><span class="qn">10</span><span>Whom do I contact, and when?</span></h3>
+                  <p>The last question is the simplest. A name, a phone number, office hours, and how soon a message will be answered. A form with no name on it feels like writing to nobody.</p>
+                </div>
                 <p><a href="./assets/school-faq-parents-checklist.jpg" target="_blank" rel="noopener">&#128229; Save the 10 questions as a picture</a> to keep on your phone or send to a group.</p>
               </section>
 
               <section class="parent-box" id="parents">
                 <h2>&#128106; For parents: how to use the list</h2>
-                <p>Open the school's website with these ten questions beside you. Tick the ones it answers. Whatever is left becomes your list for the school office.</p>
-                <p>Do not feel shy about asking. A school that answers plainly now will answer plainly when your child is in Class 6.</p>
+                <p>Open the school's website with these ten questions beside you. Tick the ones it answers. It takes a few minutes for each school.</p>
+                <p>Whatever is left becomes your list for the school office. You will walk in with four clear questions and not one vague worry, and the visit will be shorter and more useful.</p>
+                <p>Notice how the school answers, too. If the reply is plain and quick, that tells you something. If every answer is "come and meet us", that tells you something as well.</p>
+                <p>And do not feel shy about asking. You are not being difficult. A school that answers plainly now will answer plainly when your child is in Class 6 and struggling with maths.</p>
               </section>
 
               <section id="schools">
                 <h2>&#127979; For schools: one hour, this week</h2>
+                <p>You do not need a new website for this. You need one page.</p>
                 <ul>
-                  <li><strong>Ask your front office</strong> for the questions they heard most this week. They know without looking.</li>
+                  <li><strong>Ask your front office</strong> for the questions they heard most this week. They know without looking. Add them to the ten above.</li>
                   <li><strong>Write each answer</strong> the way you would say it on the phone. Two or three lines, with the date, the number or the name.</li>
-                  <li><strong>Put it on one page</strong> called "FAQ" or "Admission questions", linked from the home page.</li>
-                  <li><strong>Type it as text.</strong> Not a PDF, not a picture of a circular.</li>
-                  <li><strong>Write the year on it</strong> and update it before every admission season.</li>
+                  <li><strong>Put it on one page</strong> called "FAQ" or "Admission questions", linked from the home page and from the admission page.</li>
+                  <li><strong>Type it as text.</strong> Not a PDF, not a picture of a circular. A scanned circular is hard to read on a phone.</li>
+                  <li><strong>Write the year on it</strong> and update it before every admission season. Give one person the job.</li>
+                  <li><strong>Use it everywhere.</strong> Put the link in your WhatsApp reply, on the admission brochure and in the prospectus. The same answers, from the same page, every time.</li>
                 </ul>
-                <p>Parents now type whole questions into Google and into AI assistants. A page that carries the same question with a plain answer under it is the easiest thing for them to find.</p>
-                <p class="note"><strong>Three mistakes to avoid.</strong> Questions about the school and not the parent ("What is our vision?"). Answers that say "contact the office". And last year's dates.</p>
+                <p>Parents now type whole questions into Google and into AI assistants: "LKG age limit" with your school's name, or "does this school have a bus to my area". A page that carries the same question with a plain answer under it is the easiest thing for them to find.</p>
+                <p class="note"><strong>Three mistakes to avoid.</strong> Questions about the school and not the parent ("What is our vision?"). Answers that say "contact the office". And last year's dates, which are worse than no dates.</p>
+              </section>
+
+              <section id="calls">
+                <h2>&#129300; "If we answer everything online, will parents stop calling?"</h2>
+                <p>It is a fair worry for any school leader. A call feels like a lead, and fewer calls sound like fewer admissions.</p>
+                <p>Ask your front office what today's calls were about. Many are not about admission at all. They are about timings and bus stops, and they keep the line busy while the parent who wants to join hears the engaged tone.</p>
+                <p>When the simple answers are on the website, the calls that still come are the ones worth having: "We have read everything. When can we visit?" That is not fewer enquiries. It is better ones.</p>
               </section>
 
               <section class="inline-cta" id="check">
