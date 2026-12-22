@@ -11,7 +11,7 @@ Images:
 
 ---
 
-🌙 It is 10.40 at night. The children are asleep, and a mother finally has twenty minutes to look at schools.
+It is 10.40 at night. The children are asleep, and a mother finally has twenty minutes to look at schools.
 
 She has one small question. Her son turns four in July. Can he join LKG in June?
 
@@ -21,9 +21,11 @@ So she asks the apartment WhatsApp group. Three neighbours reply, with three dif
 
 She puts the phone down. The twenty minutes are over, and she knows less than when she started.
 
-Now the other side of the same story.
+## 📞 Now the other side of the same story
 
-Next morning, at the school's front desk, the phone starts at nine. "What is the age for LKG?" "Is there a bus to our area?" "What time does school get over?" The person at the desk answers each one politely. She answered the same questions yesterday. She will answer them again tomorrow. Meanwhile a father who has come in person, ready to fill the form, is waiting on the sofa.
+Next morning, at the school's front desk, the phone starts at nine. "What is the age for LKG?" "Is there a bus to our area?" "What time does school get over?"
+
+The person at the desk answers each one politely. She answered the same questions yesterday. She will answer them again tomorrow. Meanwhile a father who has come in person, ready to fill the form, is waiting on the sofa.
 
 Nobody in this story did anything wrong. The answer was simply not written down where a parent could find it.
 
@@ -33,7 +35,7 @@ In the last 30 days our AI read more than 2,000 school websites, page by page, t
 
 ⚠️ That is two school websites in three leaving their most-asked questions to the WhatsApp group.
 
-One thing to be clear about. This is from the school websites EdPicker has checked, not every school in India. And a missing FAQ does not mean a school refuses to answer. It means a parent could not find the answers online.
+EdPicker SchoolLens reports, as on 22 December 2026.
 
 ## 🚉 The railway station solved this long ago
 
@@ -140,6 +142,6 @@ Somewhere a parent will have one small question and twenty free minutes. The boa
 
 **Parent?** Send this to your school's office. **Principal or correspondent?** Send it to whoever looks after your website.
 
-*A shorter version of this article first appeared on [edpicker.com](https://edpicker.com/blog/school-website-faq-for-parents.html?utm_source=linkedin&utm_medium=article&utm_campaign=faq). The 67% figure is from EdPicker's own reports for more than 2,000 school websites, as on 22 December 2026. It is not a random sample of all schools in India.*
+*This article first appeared on [edpicker.com](https://edpicker.com/blog/school-website-faq-for-parents.html?utm_source=linkedin&utm_medium=article&utm_campaign=faq). The 67% figure is from EdPicker's own reports for more than 2,000 school websites, as on 22 December 2026. It is not a random sample of all schools in India.*
 
 #SchoolAdmissions #Parents #SchoolLeadership #SchoolWebsite #EducationIndia
