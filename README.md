@@ -54,6 +54,24 @@ and `www.` requests to `https://edpicker.com` in one hop, and hide `.md` notes.
 The small redirect pages with the old names are a fallback. Keep `sitemap.xml`
 in step whenever pages are added or removed.
 
+## Real report picture, video and first phone screen (25 December 2026)
+
+- `assets/real-free-report-phone.webp` is a real free report as a phone shows
+  it; `assets/school-website-check.mp4` is a 67-second silent recording of a
+  check, with captions. The school's name, address, people, phone, email and
+  website were replaced before the page drew them, and the identity block is
+  blurred. Both are made in the audit app's repository
+  (`scripts/report-demo`, see its README); copy new versions here.
+- The picture is on the home page, `audit.html` and `about.html`. The video is
+  fetched only when "Watch a check from start to end" is pressed (`script.js`,
+  `data-watch-video`); without JavaScript the link opens the video file.
+- `audit.html` is written in parents' words and leads with the free check. Its
+  seven areas and 105 checks are the audit app's own (its handbook), and its six
+  questions under the price match the app's `offer-faq.ts`. Change both together.
+- On phones (720 px and under) the contact strip is one line and the button
+  comes straight after the headline (`.hero-lead` in `styles.css`), so "Check my
+  school website, free" is on the first screen.
+
 ## Deploying
 
 `.github/workflows/deploy.yml` ("Deploy to Hostinger") publishes the site over

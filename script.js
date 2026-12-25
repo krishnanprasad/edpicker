@@ -132,3 +132,26 @@ mobileCtaBar.append(
 
 document.body.append(floatingCta, mobileCtaBar);
 document.body.classList.add("has-mobile-cta");
+
+// "Watch a check": the recording is fetched only when someone asks for it.
+// Without this script the link simply opens the video file.
+document.querySelectorAll("[data-watch-video]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const frame = document.querySelector(link.dataset.watchVideo);
+    if (!frame) return;
+    event.preventDefault();
+    const picture = frame.querySelector("img");
+    const video = document.createElement("video");
+    video.src = link.getAttribute("href");
+    video.controls = true;
+    video.muted = true;
+    video.autoplay = true;
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("aria-label", "A one-minute screen recording of a free school website check, with captions and no sound");
+    if (picture) video.poster = picture.currentSrc || picture.src;
+    frame.replaceChildren(video);
+    frame.classList.add("is-playing");
+    link.hidden = true;
+  });
+});
