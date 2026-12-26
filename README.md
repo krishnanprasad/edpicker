@@ -61,7 +61,10 @@ in step whenever pages are added or removed.
   check, with captions. The school's name, address, people, phone, email and
   website were replaced before the page drew them, and the identity block is
   blurred. Both are made in the audit app's repository
-  (`scripts/report-demo`, see its README); copy new versions here.
+  (`scripts/report-demo`, see its README); copy new versions here. Both were
+  made again on 26 December 2026, after the app's home page got its new
+  headline, top bar and check button, so the recording opens on the page as it
+  is now.
 - The picture is on the home page, `audit.html` and `about.html`. The video is
   fetched only when "Watch a check from start to end" is pressed (`script.js`,
   `data-watch-video`); without JavaScript the link opens the video file.
@@ -107,7 +110,8 @@ at. All three were found from the report emails and a check of the live site.
   that first added a file does not count as a change). Without `--fix` it only
   lists. The deploy runs it with `--warn` and prints a warning for every page
   that is behind. On 26 December it corrected eight posts and fourteen sitemap
-  lines.
+  lines, and later that day three more posts that the child-safety post had
+  added a link to.
 - **The About page names the same company as the home page.** The Organization
   in its structured data carries the same `@id`, logo, phone, email and other
   names as the one on the home page. Change both together.
