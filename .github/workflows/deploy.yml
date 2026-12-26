@@ -11,6 +11,11 @@
 # server, hidden by .htaccess) and only ever deletes files from that list, so
 # files placed on the server by hand are left alone.
 #
+# After a real deploy, the pages that changed are announced to Bing and the
+# other IndexNow search engines (.github/scripts/indexnow.py), and the log
+# warns about any page whose stated date is behind its words
+# (.github/scripts/page_dates.py). Neither can fail the deploy.
+#
 # Secrets (Settings > Secrets and variables > Actions): FTP_SERVER,
 # FTP_USERNAME, FTP_PASSWORD from hPanel > Files > FTP Accounts. Nothing here
 # uploads artifacts: this repository is public, and so are its run logs.
@@ -45,6 +50,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The whole history: the last two steps compare this commit with
+          # earlier ones (which pages changed, and when their words changed).
+          fetch-depth: 0
 
       - name: Decide dry run or real deploy
         id: mode
@@ -107,4 +116,20 @@ jobs:
           check "$SITE_URL/README.md" 404
           check "$SITE_URL/.claude/settings.local.json" 404
           check "$SITE_URL/blog/ai-for-teachers-matters-more-than-ai-for-students.html" 200
+          # The blog's folder goes to the list of posts (it used to answer 403).
+          check "$SITE_URL/blog/" 301 "$SITE_URL/blogs.html"
           exit $fail
+
+      # Neither step below can fail the deploy; both only print. On a dry run
+      # the first lists what it would send and sends nothing.
+      - name: Tell search engines which pages changed (IndexNow)
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.sha }}
+          SEND: ${{ steps.mode.outputs.dry == 'false' && '--send' || '' }}
+        run: python3 .github/scripts/indexnow.py --before "$BEFORE" --after "$AFTER" $SEND
+
+      - name: Warn about pages whose date is behind their words
+        continue-on-error: true
+        run: python3 .github/scripts/page_dates.py --warn

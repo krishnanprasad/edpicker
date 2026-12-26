@@ -10,6 +10,12 @@ RewriteEngine On
 RewriteRule ^products\.html$ https://edpicker.com/audit.html [R=301,L]
 RewriteRule ^(workshop|consulting|ai-solutions|automation)\.html$ https://edpicker.com/ [R=301,L]
 
+# The blog's folder has no page of its own, so https://edpicker.com/blog/ (the
+# address left when someone trims a post's link) answered "403 Forbidden". The
+# list of posts is blogs.html; send the folder there. Posts inside the folder
+# are not touched.
+RewriteRule ^blog/?$ https://edpicker.com/blogs.html [R=301,L]
+
 # The home page lives at https://edpicker.com/ only; send the duplicate
 # /index.html address there (THE_REQUEST avoids a loop with the server's own
 # internal index.html lookup).
