@@ -72,6 +72,46 @@ in step whenever pages are added or removed.
   comes straight after the headline (`.hero-lead` in `styles.css`), so "Check my
   school website, free" is on the first screen.
 
+## Search housekeeping (26 December 2026)
+
+Three small things that search engines and audit tools (Ahrefs Site Audit) look
+at. All three were found from the report emails and a check of the live site.
+
+- **`/blog/` goes to the list of posts.** The blog's folder has no page of its
+  own, so `https://edpicker.com/blog/` answered "403 Forbidden". `.htaccess` now
+  sends it to `blogs.html` with a 301. The posts inside the folder are not
+  touched. The deploy checks this redirect on the live site.
+- **IndexNow: changed pages are announced.** After each real deploy,
+  `.github/scripts/indexnow.py` tells Bing (which shares it with Yandex, Naver,
+  Seznam and Yep; Google does not take part) the address of every page in
+  `sitemap.xml` whose file changed in that deploy. The key is the `.txt` file in
+  the top folder whose name and content are the same 32 characters. It is not a
+  secret: IndexNow asks for it to be published on the site. Do not rename or
+  remove it. The first deploy that carries the key sends every page once. On a
+  dry run the step only lists what it would send. It can never fail a deploy;
+  problems show as warnings in the log.
+  By hand: `python3 .github/scripts/indexnow.py --all --send`.
+- **A page's date follows its words.** A page says when it last changed in up to
+  four places: `dateModified` in its structured data, the
+  `article:modified_time` tag, a visible "Updated 3 December 2026" line, and
+  `<lastmod>` in `sitemap.xml`. When a new post adds a link to itself inside
+  older posts, their words change and their dates must move too. Before
+  publishing, run:
+
+  ```bash
+  python3 .github/scripts/page_dates.py --fix
+  ```
+
+  It finds, from git, the day each page's words last changed and brings every
+  date that is behind up to that day (it never moves a date back, and the commit
+  that first added a file does not count as a change). Without `--fix` it only
+  lists. The deploy runs it with `--warn` and prints a warning for every page
+  that is behind. On 26 December it corrected eight posts and fourteen sitemap
+  lines.
+- **The About page names the same company as the home page.** The Organization
+  in its structured data carries the same `@id`, logo, phone, email and other
+  names as the one on the home page. Change both together.
+
 ## Deploying
 
 `.github/workflows/deploy.yml` ("Deploy to Hostinger") publishes the site over
@@ -80,7 +120,9 @@ FTP to `domains/edpicker.com/public_html` on Hostinger:
 - **Pull requests** into `Edpicker-Office-System` get a dry run: the log lists
   what would be uploaded, and nothing on the server changes.
 - **Merging** (a push to `Edpicker-Office-System`) deploys for real, then checks
-  the live home page, the redirects and that notes stay hidden.
+  the live home page, the redirects and that notes stay hidden. It then
+  announces the changed pages (IndexNow) and warns about stale page dates; see
+  "Search housekeeping" above.
 - Only changed files are uploaded. The upload tool deletes only files it
   uploaded itself, so files placed on the server by hand stay until removed by
   hand. Make every change through git from now on.
