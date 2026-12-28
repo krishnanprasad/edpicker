@@ -51,7 +51,7 @@ https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_s
 
 ## 2. WhatsApp message (parents' groups; attach the checklist picture)
 
-💰 Your school fee has an MRP. Have you seen it? Before you pay, check these 7 things:
+💰 Your child's school fee has an MRP. Have you seen it? Before you pay, check these 7 things:
 
 1. Which year is this fee for?
 2. Is it the committee's figure for my child's class?
@@ -81,7 +81,7 @@ https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_s
 
 ## 4. Instagram / Facebook caption
 
-💰 Your school fee has an MRP. Have you seen it? 7 checks, 10 minutes.
+💰 Your child's school fee has an MRP. Have you seen it? 7 checks, 10 minutes.
 
 👪 Save this and tick before you pay.
 
@@ -91,7 +91,7 @@ https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_s
 
 ## 5. X (Twitter) post
 
-Your school fee has an MRP. Have you seen it? 7 checks before you pay in Tamil Nadu:
+Your child's school fee has an MRP. Have you seen it? 7 checks before you pay in Tamil Nadu:
 https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_source=x&utm_medium=social&utm_campaign=tnfees
 
 #TamilNadu #SchoolFees
