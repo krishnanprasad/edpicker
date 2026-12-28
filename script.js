@@ -123,10 +123,19 @@ floatingCta.append(
   createCtaLink(WHATSAPP_LINK, "cta-whatsapp", "WhatsApp Us")
 );
 
+// The bar at the bottom of a phone screen: the free check first, WhatsApp
+// second. (It used to say "Call Now"; the number is still one tap away in the
+// strip under the header.) The check opens in the same tab, like every other
+// "Check my school website" button on the site.
+const CHECK_LINK = document.body.dataset.checkLink || "https://schoollens.edpicker.com";
+const checkCta = createCtaLink(CHECK_LINK, "cta-call", "Free check");
+checkCta.removeAttribute("target");
+checkCta.removeAttribute("rel");
+
 const mobileCtaBar = document.createElement("div");
 mobileCtaBar.className = "mobile-cta-bar";
 mobileCtaBar.append(
-  createCtaLink(PHONE_LINK, "cta-call", "Call Now"),
+  checkCta,
   createCtaLink(WHATSAPP_LINK, "cta-whatsapp", "WhatsApp")
 );
 
