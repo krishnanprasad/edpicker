@@ -22,11 +22,13 @@ Order: publish the page, then in Google Search Console paste the link into "Insp
 
 ## 1. LinkedIn post (shares the link)
 
-🏫 A father in Tamil Nadu has the LKG fee slip in his hand. Is that number right?
+💰 Your child's school fee has an MRP. Have you seen it?
 
-A committee fixes private school fees in Tamil Nadu, and no school may collect more than that fixed fee. Other charges need approval too.
+Most of us turn a ₹10 biscuit packet around to check the price. Then we pay a school fee from a handwritten slip.
 
-Before paying, check 7 things:
+In Tamil Nadu a committee fixes private school fees, and a school may not collect more than that fixed fee. Other charges need approval too.
+
+Before you pay, check 7 things:
 
 1. Which year is this fee for?
 2. Is it the committee's figure for my child's class?
@@ -49,7 +51,7 @@ https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_s
 
 ## 2. WhatsApp message (parents' groups; attach the checklist picture)
 
-💰 Paying a private school fee in Tamil Nadu? Check these 7 things first:
+💰 Your school fee has an MRP. Have you seen it? Before you pay, check these 7 things:
 
 1. Which year is this fee for?
 2. Is it the committee's figure for my child's class?
@@ -79,7 +81,7 @@ https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_s
 
 ## 4. Instagram / Facebook caption
 
-💰 Before you pay the school fee, check it. 7 things, 10 minutes.
+💰 Your school fee has an MRP. Have you seen it? 7 checks, 10 minutes.
 
 👪 Save this and tick before you pay.
 
@@ -89,7 +91,7 @@ https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_s
 
 ## 5. X (Twitter) post
 
-Paying a private school fee in Tamil Nadu? Check the year, the committee's figure, the extras and the receipt first. 7 checks:
+Your school fee has an MRP. Have you seen it? 7 checks before you pay in Tamil Nadu:
 https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html?utm_source=x&utm_medium=social&utm_campaign=tnfees
 
 #TamilNadu #SchoolFees
