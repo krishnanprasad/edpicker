@@ -17,7 +17,9 @@ inside two or three older posts, and nobody touches their dates.
 uncommitted file, counted as today) in which the text inside <main> differs from
 the version before it. The commit that first added a file is not a change: the
 page keeps the date it came with. Dates written in the text are left out of the
-comparison, so correcting a date is not itself a change. Days are in Indian time.
+comparison, so correcting a date is not itself a change. So is the site's own
+offer of the free check (the box near the top of a post and the panel at its
+end): it is the same on every post and is not the article. Days are in Indian time.
 
 Only pages listed in sitemap.xml are looked at. --fix never moves a date back.
 """
@@ -45,6 +47,11 @@ def words(source):
              or re.search(r"<body\b.*?</body>", source, re.S))
     text = block.group(0) if block else source
     text = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", text, flags=re.S)
+    # The offer of the free check (the box near the top of a post, the panel at
+    # its end) is the site's, not the article's: rewording it does not make an
+    # article "updated".
+    text = re.sub(r'<aside class="check-nudge".*?</aside>', " ", text, flags=re.S)
+    text = re.sub(r"<section\b[^>]*\bdata-blog-cta\b[^>]*>.*?</section>", " ", text, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", text))
     return re.sub(r"\s+", " ", A_DATE.sub(" ", text)).strip()
 

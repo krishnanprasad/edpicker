@@ -16,6 +16,15 @@ RewriteRule ^(workshop|consulting|ai-solutions|automation)\.html$ https://edpick
 # are not touched.
 RewriteRule ^blog/?$ https://edpicker.com/blogs.html [R=301,L]
 
+# Seven posts were once uploaded one folder too deep, at /blog/blog/. There
+# they load without the site's styles, and five of them repeat a post that
+# lives at /blog/. Each goes to the real post in one hop. The two that have
+# no post of the same name at /blog/ go to the closest one.
+RewriteRule ^blog/blog/school-safety-measures-parents-should-see-online\.html$ https://edpicker.com/blog/school-child-safety-policy-on-website.html [R=301,L]
+RewriteRule ^blog/blog/what-is-atal-tinkering-lab\.html$ https://edpicker.com/blog/future-ready-school-checklist.html [R=301,L]
+RewriteRule ^blog/blog/(.+)$ https://edpicker.com/blog/$1 [R=301,L]
+RewriteRule ^blog/blog/?$ https://edpicker.com/blogs.html [R=301,L]
+
 # The home page lives at https://edpicker.com/ only; send the duplicate
 # /index.html address there (THE_REQUEST avoids a loop with the server's own
 # internal index.html lookup).

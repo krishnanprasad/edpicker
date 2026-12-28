@@ -116,6 +116,54 @@ at. All three were found from the report emails and a check of the live site.
   in its structured data carries the same `@id`, logo, phone, email and other
   names as the one on the home page. Change both together.
 
+## The free check comes first (28 December 2026)
+
+Search Console showed which four posts Google shows, and a check of every post
+showed that the first link to the free check came 58 to 100% of the way down.
+This round moves the offer up and repairs what stood in its way.
+
+- **A box near the top of every post.** `<aside class="check-nudge">` sits after
+  the opening of each of the 23 posts: one bold question taken from the post,
+  one line, one button to `https://schoollens.edpicker.com`. Styles are in
+  `styles.css`; the three long posts that carry their own styles have the box
+  with inline styles. The Tamil post's box is in Tamil. Every new post needs
+  one. The line in the strip under the header is now a link on the posts where
+  it already offered the check.
+- **The audit checklist post is the full list.** `blog/school-website-audit-checklist-india.html`
+  was 300 words. It now lists all 105 checks in the seven areas the product
+  scores, in plain words, with a print button and FAQ markup. The list comes
+  from the product's rule book; when a check is added or removed there, change
+  it here and keep the count in the title, the heading and the text the same.
+  The six "missing most" figures are from the product's public numbers and
+  carry their date.
+- **The home page has a title of its own**, "EdPicker: School Website Audit and
+  Free Check for Indian Schools". Before, it had the same title as the product's
+  home page at `schoollens.edpicker.com`. Its blog block now links the six posts
+  people find on Google, and each card's title is the link.
+- **Posts once uploaded one folder too deep** (`/blog/blog/…`, seven files) go
+  to the real post with a 301 in `.htaccess`. Two of them have no post of the
+  same name at `/blog/`; they go to the closest post. The files stay in the
+  repo: `school-safety-measures-parents-should-see-online.html` and
+  `what-is-atal-tinkering-lab.html` are finished long posts that were never
+  published at a proper address. To publish one, move it to `blog/`, add it to
+  `blogs.html` and `sitemap.xml`, and take its line out of `.htaccess`.
+- **The About page speaks of India**, not Tamil Nadu only, in its text and its
+  structured data, and its figures are today's (2,000+ websites, 105 checks).
+  The older posts' closing panel does too, and its button says what happens:
+  "Check my school website, free" (it said "Book Audit").
+- **One share picture made for sharing.** `assets/edpicker-free-check-og.jpg`
+  (1200x630, drawn from the real report picture, no school named) is the picture
+  WhatsApp and LinkedIn show for the home, audit, About and blog list pages and
+  the checklist post.
+- **Links inside an article's text look like links** on the older posts (they
+  were the same colour as the text).
+- **`page_dates.py` leaves out the free-check box and the closing panel** when it
+  compares a page's words. They are the site's, not the article's, so adding the
+  box did not mark 23 posts as "updated".
+- Small: two titles over 65 characters shortened, the audit page's description
+  cut to 160 characters, sizes given for the logo pictures, a screen-reader label
+  on each "Read article" link.
+
 ## Deploying
 
 `.github/workflows/deploy.yml` ("Deploy to Hostinger") publishes the site over
@@ -136,7 +184,7 @@ FTP to `domains/edpicker.com/public_html` on Hostinger:
 
 In December 2026 the repo was brought up to date with the live folder, which
 had newer posts uploaded directly (including the nested `blog/blog/` folder,
-kept as-is for now). Stray server-only files (`blog/blogs.html`,
+whose addresses redirect to `/blog/` since 28 December). Stray server-only files (`blog/blogs.html`,
 `blog/privacy-policy.html`, `blog/sitemap.xml`, `old_edpicker.html.zip`,
 `schoollens/default.php`, `.claude/`) are not in the repo; `.htaccess` hides
 the hidden files, notes and backups.

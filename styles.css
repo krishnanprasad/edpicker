@@ -1644,3 +1644,74 @@ ul {
     width: 100%;
   }
 }
+
+/* The free check, offered near the top of every post (28 Dec 2026).
+   Before this, the first link to the check sat 58-100% of the way down. */
+.check-nudge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.check-nudge p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.check-nudge strong {
+  display: block;
+  color: var(--text);
+  font-family: "Sora", sans-serif;
+  font-size: 1.02rem;
+}
+
+.check-nudge .btn {
+  flex: none;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.contact-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .check-nudge {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .check-nudge .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* A card's title is itself the link, so the link text says what the post is. */
+.blog-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-card h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Links inside an article's text look like links. (The newer posts already
+   say this in their own styles; the older posts had links nobody could see.) */
+.article-content p a:not(.btn),
+.article-content li a:not(.btn) {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -118,6 +118,9 @@ jobs:
           check "$SITE_URL/blog/ai-for-teachers-matters-more-than-ai-for-students.html" 200
           # The blog's folder goes to the list of posts (it used to answer 403).
           check "$SITE_URL/blog/" 301 "$SITE_URL/blogs.html"
+          # Posts once uploaded one folder too deep go to the real post.
+          check "$SITE_URL/blog/blog/trust-signals-school-website.html" 301 "$SITE_URL/blog/trust-signals-school-website.html"
+          check "$SITE_URL/blog/blog/what-is-atal-tinkering-lab.html" 301 "$SITE_URL/blog/future-ready-school-checklist.html"
           exit $fail
 
       # Neither step below can fail the deploy; both only print. On a dry run
