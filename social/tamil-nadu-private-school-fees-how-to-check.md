@@ -124,6 +124,6 @@ Use medium.com/p/import with the article link, so Medium keeps edpicker.com as t
 
 ---
 
-## 8. LinkedIn article (full text, about 1690 words)
+## 8. LinkedIn article (full text, about 1780 words)
 
 The same text is in `social/tamil-nadu-private-school-fees-how-to-check-linkedin-article.md`.

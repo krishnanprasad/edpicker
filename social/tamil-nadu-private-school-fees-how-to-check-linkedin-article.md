@@ -42,11 +42,11 @@ To be fair to schools: a missing fee page does not mean a school is overcharging
 
 The Tamil Nadu Private Schools Fee Determination Committee fixes the fees. In the High Court case decided in July 2026, the government told the court that the fees fixed for private schools are hosted on the Committee's own website: [tnfeecommittee.com](https://tnfeecommittee.com/).
 
-That is the place to look, not a forwarded PDF. A file that reaches you through three groups may be from an old year, may be for another campus with a similar name, or may have been edited on the way.
+That is the place to look, not a forwarded PDF. The site has a "Fee Structure" option in its top menu. A file that reaches you through three groups may be from an old year, may be for another campus with a similar name, or may have been edited on the way.
 
 When you find your school, note three things: the school's name and address, so you know it is the right campus; the academic year; and the amount against your child's class. Take a screenshot. You may need it in June.
 
-If you cannot find your school, do not assume the worst. Ask the office to show you the Committee's order for it. A school that has one can show it in a minute.
+If you cannot find your school, or cannot find the newest year, do not assume the worst. The Committee itself has noted that fixing fees has often run well into the academic year. Ask the office to show you the latest order the school has.
 
 ## 📋 7 things to confirm before you pay
 
@@ -54,11 +54,11 @@ If you cannot find your school, do not assume the worst. Ask the office to show 
 
 **1. Which year is this fee for?**
 
-Start with the small print. A fee sheet for last year looks exactly like this year's. Match the academic year on the paper, on the website and on the committee's site with the year your child will actually study. If you are taking admission for 2027-28, ask which year's figure you are being quoted.
+Start with the small print. A fee sheet for last year looks exactly like this year's. Match the academic year on the paper, on the website and on the committee's site with the year your child will actually study. The Committee's own site explains that an order fixing a school's fee is binding for three academic years, so find out which three years the figure in front of you belongs to. If you are taking admission for 2027-28, ask which year's figure you are being quoted.
 
 **2. Is this the committee's figure for my child's class?**
 
-The Committee fixes fees school by school and class by class, so a friend's figure from another school tells you nothing. The Committee hosts the fees it has fixed on its website, [tnfeecommittee.com](https://tnfeecommittee.com/). Find your school, find your child's class, and write the number down. Or ask the school to show you the Committee's order for it.
+The Committee fixes fees school by school and class by class, so a friend's figure from another school tells you nothing. The Committee hosts the fees it has fixed on its website, [tnfeecommittee.com](https://tnfeecommittee.com/). Choose "Fee Structure" in the menu, find your school and your child's class, and write the number down. Or ask the school to show you the Committee's order for it.
 
 **3. What is extra, and who approved it?**
 
@@ -70,7 +70,7 @@ Ask before you pay, not after. A receipt that names each item is your record if 
 
 **5. Is the fee on the school's website and notice board?**
 
-In July 2026 the Madras High Court directed private schools recognised under the 2018 Act to display the Committee's fee and the other approved fees on **both** the notice board and the website. We explain that order in [plain English](https://edpicker.com/blog/tamil-nadu-school-fee-display-rule.html) and [in Tamil](https://edpicker.com/blog/tamil-nadu-school-fee-display-rule-ta.html). If you cannot find it in either place, ask the office where it is.
+In July 2026 the Madras High Court directed private schools recognised under the 2018 Act to display the Committee's fee and the other approved fees on **both** the notice board and the website. We explain that order in [plain English](https://edpicker.com/blog/tamil-nadu-school-fee-display-rule.html) and [in Tamil](https://edpicker.com/blog/tamil-nadu-school-fee-display-rule-ta.html). The Committee's own site also says the fee it fixes should be permanently displayed on the school notice board. If you cannot find it in either place, ask the office where it is.
 
 **6. When will next year's fee be shown?**
 
@@ -78,7 +78,7 @@ The same order says the details must be updated one month before every academic 
 
 **7. Whom do I ask if the numbers don't match?**
 
-Start with the school, in writing and without anger: "The figure I see on the Committee's site is different from the one I have been given. Please explain the difference." Many gaps are an old sheet or an extra that was never labelled. If it is not settled, ask at the District Educational Officer's office how to take it to the Fee Determination Committee. The High Court's order notes that the Committee's role includes complaints about fees other than the ones it has fixed.
+Start with the school, in writing and without anger: "The figure I see on the Committee's site is different from the one I have been given. Please explain the difference." Many gaps are an old sheet or an extra that was never labelled. If it is not settled, ask at the District Educational Officer's office how to take it to the Fee Determination Committee. The High Court's order notes that the Committee's role includes complaints about fees other than the ones it has fixed. The Committee gives its address as Perasiriyar Anbazhagan Kalvi Valagam, College Road, Nungambakkam, Chennai 600 006.
 
 ## 👪 For parents: ten minutes before the cheque
 
