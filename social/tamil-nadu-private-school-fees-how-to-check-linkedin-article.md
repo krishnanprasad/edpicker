@@ -2,15 +2,17 @@
 
 How to post: on LinkedIn choose **Write article**. Paste the title. Upload the cover image `tn-school-fees-check-og.jpg`. Then copy everything below the line from a rendered view of this file, so the headings, bold text and links carry over. After check 7, add the picture `tn-school-fees-check-checklist.jpg`.
 
-Images (these links work once the blog is live):
+Images:
 
 - Cover: https://edpicker.com/blog/assets/tn-school-fees-check-og.jpg
 - Checklist: https://edpicker.com/blog/assets/tn-school-fees-check-checklist.jpg
 - Square: https://edpicker.com/blog/assets/tn-school-fees-check-square.jpg
 
-**Title:** Tamil Nadu Private School Fees 2026-27: How to Check What Your School May Charge
+**Title:** Your Child's School Fee Has an MRP. Have You Seen It?
 
 ---
+
+**Parents, here is how to check your child's school fee in Tamil Nadu (2026-27) before you pay.**
 
 It is the last week of December. In a house in Coimbatore, the admission form for LKG is on the dining table, and beside it a slip with a number written by hand at the school office.
 

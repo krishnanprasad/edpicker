@@ -1,4 +1,4 @@
-# Social kit: "Tamil Nadu Private School Fees 2026-27: How to Check What Your School May Charge"
+# Social kit: "Your Child's School Fee Has an MRP. Have You Seen It?"
 
 Live article (publish this first): https://edpicker.com/blog/tamil-nadu-private-school-fees-how-to-check.html
 
