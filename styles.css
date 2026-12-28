@@ -1715,3 +1715,39 @@ ul {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Laptops and tablets (28 Dec 2026). On a 1366 or 1536 wide laptop the check
+   button on the home page sat below the first screen: the words came first and
+   the tall picture on the right pushed the whole column down. As on phones,
+   the button now comes straight after the headline, and the two columns start
+   at the top. */
+@media (min-width: 721px) {
+  .hero-grid-top {
+    align-items: start;
+  }
+
+  .hero-lead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-lead > .hero-actions {
+    order: 1;
+    margin-top: 22px;
+  }
+
+  .hero-lead > .hero-copy,
+  .hero-lead > .page-intro {
+    order: 2;
+    margin-top: 22px;
+  }
+
+  .hero-lead > .hero-proof {
+    order: 3;
+  }
+
+  .hero-lead > .hero-points {
+    order: 4;
+  }
+}

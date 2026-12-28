@@ -160,6 +160,11 @@ This round moves the offer up and repairs what stood in its way.
 - **`page_dates.py` leaves out the free-check box and the closing panel** when it
   compares a page's words. They are the site's, not the article's, so adding the
   box did not mark 23 posts as "updated".
+- **The check button is on the first screen of a laptop too.** On a 1366 or
+  1536 wide screen the home page's button ended at 910 px, below the first
+  screen. For the home and audit pages (`.hero-lead` inside `.hero-grid-top`)
+  the button now comes straight after the headline at every width, and the two
+  columns start at the top; it ends at about 570 px.
 - Small: two titles over 65 characters shortened, the audit page's description
   cut to 160 characters, sizes given for the logo pictures, a screen-reader label
   on each "Read article" link.
